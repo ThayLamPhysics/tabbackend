@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ công cụ cho giáo viên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #020a18;
+            color: #e0f7fa;
+        }
+        .form-section {
+            background-color: #081a33;
+            border: 1px solid #00f5ff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+        }
+        .form-label {
+            color: #00f5ff;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-input, .form-textarea {
+            background-color: #020a18;
+            border: 1px solid #1c3a5e;
+            border-radius: 8px;
+            padding: 10px 12px;
+            width: 100%;
+            color: #e0f7fa;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #00f5ff;
+            box-shadow: 0 0 5px rgba(0, 245, 255, 0.5);
+        }
+        .form-checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #020a18;
+            border: 1px solid #1c3a5e;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .form-checkbox-label:hover {
+            background-color: #1c3a5e;
+        }
+        .form-checkbox {
+            accent-color: #00f5ff;
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #00f5ff, #00a2ff);
+            color: #020a18;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #1c3a5e;
+            color: #e0f7fa;
+            border: 1px solid #00f5ff;
+        }
+        .btn-secondary:hover {
+             background-color: #00f5ff;
+            color: #020a18;
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+        }
+        .code-output-container {
+            position: relative;
+            background-color: #011627;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #00f5ff;
+        }
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #1c3a5e;
+            color: #e0f7fa;
+            border: 1px solid #00f5ff;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-copy:hover {
+            background-color: #00f5ff;
+            color: #020a18;
+        }
+        .file-input-label {
+            background-color: #1c3a5e;
+            color: #e0f7fa;
+            border: 1px solid #00f5ff;
+            border-radius: 6px;
+            padding: 8px 14px;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        .file-input-label:hover {
+            background-color: #00f5ff;
+            color: #020a18;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <div id="tab-script-creator">
+            <div class="max-w-4xl mx-auto">
+                <!-- Section 1: Môn học và Số lượng câu hỏi -->
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">1. Môn học và Số lượng câu hỏi</h2>
+                    <p class="text-sm text-cyan-300 mb-4">Chọn các môn học sẽ có trong bài làm và thiết lập số câu hỏi cho mỗi môn.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="form-checkbox-label">
+                                <input type="checkbox" id="checkPhysics" class="form-checkbox" checked>
+                                Vật Lý
+                            </label>
+                            <input type="number" id="numPhysics" value="15" class="form-input mt-2">
+                        </div>
+                        <div>
+                            <label class="form-checkbox-label">
+                                <input type="checkbox" id="checkChemistry" class="form-checkbox" checked>
+                                Hóa Học
+                            </label>
+                            <input type="number" id="numChemistry" value="10" class="form-input mt-2">
+                        </div>
+                        <div>
+                            <label class="form-checkbox-label">
+                                <input type="checkbox" id="checkBiology" class="form-checkbox" checked>
+                                Sinh Học
+                            </label>
+                            <input type="number" id="numBiology" value="10" class="form-input mt-2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Cấu hình AI -->
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">2. Ngữ cảnh cho AI</h2>
+                    <p class="text-sm text-cyan-300 mb-4">Nhập chủ đề kiến thức cho từng môn học để giới hạn phạm vi trả lời của AI.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="topicPhysics" class="form-label">Chủ đề môn Vật Lý</label>
+                            <input type="text" id="topicPhysics" class="form-input" value="Công, Công suất, Động năng, Thế năng, Cơ năng">
+                        </div>
+                        <div>
+                            <label for="topicChemistry" class="form-label">Chủ đề môn Hóa Học</label>
+                            <input type="text" id="topicChemistry" class="form-input" value="Tính chất của kim loại">
+                        </div>
+                        <div>
+                            <label for="topicBiology" class="form-label">Chủ đề môn Sinh Học</label>
+                            <input type="text" id="topicBiology" class="form-input" value="Menđen và Di truyền học">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Lưu trữ -->
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">3. Cấu hình Lưu trữ</h2>
+                     <label for="folderName" class="form-label">Tên thư mục trên Google Drive</label>
+                     <input type="text" id="folderName" value="Bài làm của học sinh" class="form-input">
+                </div>
+
+                <!-- Section 4: API Keys -->
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">4. Cài đặt API Key</h2>
+                    <p class="text-sm text-cyan-300 mb-4">Dán API Key của bạn vào đây. Nếu có nhiều key, hãy ngăn cách chúng bằng dấu phẩy (,). Script sẽ tự động tạo chức năng để lưu chúng vào Script Properties một cách bảo mật.</p>
+                    <div>
+                        <label for="apiKeysInput" class="form-label">Gemini API Key(s)</label>
+                        <textarea id="apiKeysInput" class="form-textarea" rows="3" placeholder="AIzaSy..., AIzaSy..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 5: Adaptive Mode -->
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">5. Chế độ Thích ứng (Nâng cao)</h2>
+                    <div class="flex items-start">
+                        <input type="checkbox" id="checkAdaptive" class="form-checkbox mt-1 flex-shrink-0">
+                        <div class="ml-3">
+                            <label for="checkAdaptive" class="font-bold text-white cursor-pointer">Bật Chế độ Thích ứng</label>
+                            <p class="text-sm text-cyan-300 mt-1">Tự động điều chỉnh số lượng và độ khó câu hỏi dựa trên kết quả làm bài trong quá khứ của học sinh.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Question Source -->
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">6. Nguồn câu hỏi</h2>
+                    <p class="text-sm text-cyan-300 mb-4">Tải lên file câu hỏi (.json) hoặc dán trực tiếp nội dung vào ô bên dưới. Script sẽ sử dụng nguồn này để tạo bài làm.</p>
+                    <div>
+                        <label for="jsonUpload" class="file-input-label">Tải lên file câu hỏi (.json)</label>
+                        <input type="file" id="jsonUpload" accept=".json" class="hidden">
+                    </div>
+                    <div class="mt-4">
+                         <label for="questionBankJson" class="form-label">Nội dung Ngân hàng câu hỏi (JSON):</label>
+                         <textarea id="questionBankJson" class="form-textarea" rows="15"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generateBtn" class="btn-primary">Tạo Script</button>
+
+                <!-- Output -->
+                <div id="outputContainer" class="hidden mt-8">
+                     <h2 class="text-2xl font-bold mb-4 text-center">Script đã tạo</h2>
+                     <div class="code-output-container">
+                        <button id="copyBtn" class="btn-copy">Sao chép</button>
+                        <pre><code id="outputCode" class="language-javascript"></code></pre>
+                     </div>
+                     <button id="downloadBtn" class="btn-primary btn-secondary mt-4 hidden">Tải xuống Script</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SCRIPT CREATOR LOGIC ---
+        (function() {
+            const defaultQuestionBank = [
+              { id: 'P01', subject: 'physics', type: 'mc', question: 'Đơn vị nào sau đây là đơn vị của công?', options: ['Joule (J)', 'Watt (W)', 'Newton (N)', 'Pascal (Pa)'], answer: 0, difficulty: 'easy', cognitiveLevel: 'recognition', requiresCalculation: false },
+              { id: 'P02', subject: 'physics', type: 'mc', question: 'Một vật có khối lượng 2kg rơi tự do từ độ cao 10m so với mặt đất. Lấy g = 10m/s^2. Công của trọng lực thực hiện khi vật rơi đến mặt đất là bao nhiêu?', options: ['200 J', '100 J', '20 J', '0 J'], answer: 0, difficulty: 'medium', cognitiveLevel: 'application', requiresCalculation: true },
+              { id: 'C01', subject: 'chemistry', type: 'mc', question: 'Tính chất vật lí chung của kim loại là do sự có mặt của các ... trong mạng tinh thể.', options: ['electron tự do', 'ion dương', 'nguyên tử', 'phân tử'], answer: 0, difficulty: 'medium', cognitiveLevel: 'comprehension', requiresCalculation: false },
+              { id: 'B01', subject: 'biology', type: 'mc', question: 'Đối tượng nghiên cứu của Menđen là gì?', options: ['Đậu Hà Lan', 'Ruồi giấm', 'Người', 'Chuột'], answer: 0, difficulty: 'easy', cognitiveLevel: 'recognition', requiresCalculation: false },
+              { 
+                id: 'B02_group', 
+                subject: 'biology', 
+                type: 'group', 
+                groupPrompt: 'Chọn các phát biểu đúng về quá trình phiên mã:',
+                subQuestions: [
+                    { "id": "B02-1", "question": "Enzyme chính tham gia là RNA polymerase.", "answer": true },
+                    { "id": "B02-2", "question": "Diễn ra trong nhân tế bào.", "answer": true },
+                    { "id": "B02-3", "question": "Cả hai mạch của gen đều được dùng làm khuôn.", "answer": false },
+                    { "id": "B02-4", "question": "Sản phẩm tạo ra là một phân tử mRNA hoàn chỉnh.", "answer": true }
+                ],
+                difficulty: 'hard', 
+                cognitiveLevel: 'comprehension', 
+                requiresCalculation: false 
+              }
+            ];
+
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('questionBankJson').value = JSON.stringify(defaultQuestionBank, null, 2);
+            });
+
+            document.getElementById('jsonUpload').addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const content = e.target.result;
+                        const jsonData = JSON.parse(content);
+                        document.getElementById('questionBankJson').value = JSON.stringify(jsonData, null, 2);
+                        alert('Tải file JSON thành công!');
+                    } catch (error) {
+                        alert('Lỗi: File JSON không hợp lệ.');
+                    }
+                };
+                reader.readAsText(file);
+            });
+
+            document.getElementById('generateBtn').addEventListener('click', () => {
+                const activeSubjects = [];
+                const subjectDetails = {
+                    physics: { active: document.getElementById('checkPhysics').checked, count: document.getElementById('numPhysics').value, name: 'Lý' },
+                    chemistry: { active: document.getElementById('checkChemistry').checked, count: document.getElementById('numChemistry').value, name: 'Hóa' },
+                    biology: { active: document.getElementById('checkBiology').checked, count: document.getElementById('numBiology').value, name: 'Sinh' }
+                };
+
+                for (const subject in subjectDetails) {
+                    if (subjectDetails[subject].active) activeSubjects.push(subject);
+                }
+                
+                if (activeSubjects.length === 0) {
+                    alert("Bạn phải chọn ít nhất một môn học!");
+                    return;
+                }
+
+                const topics = {
+                    physics: document.getElementById('topicPhysics').value,
+                    chemistry: document.getElementById('topicChemistry').value,
+                    biology: document.getElementById('topicBiology').value
+                };
+                const folderName = document.getElementById('folderName').value;
+                const isAdaptive = document.getElementById('checkAdaptive').checked;
+                const questionBankContent = document.getElementById('questionBankJson').value;
+                const apiKeys = document.getElementById('apiKeysInput').value.trim();
+
+                if (!questionBankContent.trim()) {
+                    alert("Ngân hàng câu hỏi không được để trống!");
+                    return;
+                }
+
+                const generatedScript = generateScript(subjectDetails, activeSubjects, topics, folderName, isAdaptive, questionBankContent, apiKeys);
+
+                document.getElementById('outputCode').textContent = generatedScript;
+                document.getElementById('outputContainer').classList.remove('hidden');
+                document.getElementById('downloadBtn').classList.remove('hidden');
+            });
+
+            document.getElementById('copyBtn').addEventListener('click', () => {
+                const codeToCopy = document.getElementById('outputCode').textContent;
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = codeToCopy;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextArea);
+                
+                const copyButton = document.getElementById('copyBtn');
+                copyButton.textContent = 'Đã chép!';
+                setTimeout(() => { copyButton.textContent = 'Sao chép'; }, 2000);
+            });
+
+            document.getElementById('downloadBtn').addEventListener('click', () => {
+                const codeToDownload = document.getElementById('outputCode').textContent;
+                let fileName = document.getElementById('folderName').value.trim().replace(/\s+/g, '_');
+                if (!fileName) fileName = 'generated_script';
+                fileName += '.gs';
+
+                const blob = new Blob([codeToDownload], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        })();
+
+        function generateScript(subjectDetails, activeSubjects, topics, folderName, isAdaptive, questionBankContent, apiKeys) {
+            
+            const configObject = `
+const CONFIG = {
+  driveFolderName: "${folderName}",
+  questionsPerSubject: {
+    ${activeSubjects.map(s => `${s}: ${subjectDetails[s].count}`).join(',\n    ')}
+  },
+  activeSubjects: ${JSON.stringify(activeSubjects)},
+  subjectMap: {
+    ${activeSubjects.map(s => `'${s}': '${topics[s].replace(/'/g, "\\'")}'`).join(',\n    ')}
+  },
+  subjectNames: {
+    ${activeSubjects.map(s => `'${s}': '${subjectDetails[s].name}'`).join(',\n    ')}
+  },
+  adaptiveMode: {
+      enabled: ${isAdaptive},
+      // Logic for lower-performing students
+      bonusMultiplier: 0.5, // Increase questions by 50% of the performance gap
+      defaultPerformance: 70, // Assume 70% if no historical data
+      // Logic for high-performing students
+      highPerformerThreshold: 80, // Score percentage to be considered a high performer
+      highLevelQuestionRatio: 0.7 // 70% of questions should be high-level for high performers
+  }
+};`;
+
+            let setupFunctions = '';
+            if (apiKeys) {
+                const escapedApiKeys = apiKeys.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\${/g, '\\${');
+                setupFunctions = `
+// ===================================================================================
+// SETUP FUNCTION (Run once from the menu)
+// ===================================================================================
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+      .createMenu('Cài đặt Nâng cao')
+      .addItem('1. Cài đặt API Keys', 'setupScriptProperties')
+      .addToUi();
+}
+
+function setupScriptProperties() {
+  const properties = PropertiesService.getScriptProperties();
+  properties.setProperties({
+    'API_KEYS': \`${escapedApiKeys}\`
+  });
+  SpreadsheetApp.getUi().alert('Thành công!', 'API Keys đã được lưu trữ an toàn.', SpreadsheetApp.getUi().ButtonSet.OK);
+}
+`;
+            }
+
+            const getHistoricalPerformanceFunc = `
+function getHistoricalPerformance(studentName) {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const allSheets = ss.getSheets();
+    const scores = [];
+    const studentNameToCompare = studentName.trim().toLowerCase();
+
+    allSheets.forEach(sheet => {
+        const sheetName = sheet.getName();
+        if (sheetName.toLowerCase().trim() === 'diem bai tap') {
+            return;
+        }
+
+        const data = sheet.getDataRange().getValues();
+        if (data.length < 1) {
+            return;
+        }
+
+        const headers = data[0].map(h => String(h || '').toLowerCase().trim());
+        const nameIndex = headers.indexOf('họ và tên');
+        const scoreIndex = headers.indexOf('điểm số');
+
+        if (nameIndex !== -1 && scoreIndex !== -1) {
+            for (let i = 1; i < data.length; i++) {
+                const row = data[i];
+                if (row[nameIndex] && String(row[nameIndex]).trim().toLowerCase() === studentNameToCompare && row[scoreIndex] !== undefined && row[scoreIndex] !== '') {
+                    let score = parseFloat(row[scoreIndex]);
+                    if (!isNaN(score)) {
+                        scores.push(score * 10);
+                    }
+                }
+            }
+        }
+    });
+
+    if (scores.length === 0) {
+        Logger.log('No historical scores found for ' + studentName + ' in any auxiliary sheets.');
+        return {};
+    }
+
+    const averagePerformance = scores.reduce((a, b) => a + b, 0) / scores.length;
+    
+    const performanceData = {};
+    CONFIG.activeSubjects.forEach(subjectKey => {
+        performanceData[subjectKey] = averagePerformance;
+    });
+    
+    Logger.log('Overall historical performance for ' + studentName + ' is ' + averagePerformance + '%. Applying to all subjects. Data: ' + JSON.stringify(performanceData));
+    return performanceData;
+}`;
+            
+            const getQuestionsFunc_Normal = `
+function getQuizQuestions(payload) {
+    const questions = [];
+    CONFIG.activeSubjects.forEach(subject => {
+        const subjectQuestions = getQuestionsForSubject(subject, CONFIG.questionsPerSubject[subject] || 0);
+        questions.push(...subjectQuestions);
+    });
+
+    const allQuestions = shuffleArray(questions);
+    const questionsForClient = allQuestions.map(({ answer, ...rest }) => {
+        if (rest.type === 'group') {
+            const clientSubQuestions = rest.subQuestions.map(({ answer: subAnswer, ...subRest }) => subRest);
+            return { ...rest, subQuestions: clientSubQuestions };
+        }
+        return rest;
+    });
+
+    const counts = {};
+    CONFIG.activeSubjects.forEach(subject => {
+        counts[subject] = allQuestions.filter(q => q.subject === subject).length;
+    });
+
+    return {
+        questions: questionsForClient,
+        counts: counts
+    };
+}`;
+
+            const getQuestionsFunc_Adaptive = `
+function getQuizQuestions(payload) {
+    const questions = [];
+    let historicalData = {};
+    let isHighPerformer = false;
+    let averagePerformance = 0;
+
+    if (CONFIG.adaptiveMode.enabled && payload && payload.adaptiveMode && payload.studentName) {
+        historicalData = getHistoricalPerformance(payload.studentName);
+        const scores = Object.values(historicalData);
+        if (scores.length > 0) {
+            averagePerformance = scores.reduce((a, b) => a + b, 0) / scores.length;
+            if (averagePerformance >= CONFIG.adaptiveMode.highPerformerThreshold) {
+                isHighPerformer = true;
+            }
+        }
+    }
+
+    CONFIG.activeSubjects.forEach(subject => {
+        const baseCount = parseInt(CONFIG.questionsPerSubject[subject] || 0);
+        let subjectQuestions = [];
+
+        if (CONFIG.adaptiveMode.enabled && payload && payload.adaptiveMode) {
+            if (isHighPerformer) {
+                subjectQuestions = getQuestionsForSubject(subject, baseCount, true);
+            } else {
+                let finalCount = baseCount;
+                const performance = historicalData[subject] || CONFIG.adaptiveMode.defaultPerformance;
+                if (performance < 90) {
+                    const performanceGap = (90 - performance) / 90;
+                    const bonusQuestions = Math.round(baseCount * performanceGap * CONFIG.adaptiveMode.bonusMultiplier);
+                    finalCount += bonusQuestions;
+                }
+                finalCount = Math.min(finalCount, baseCount * 2);
+                subjectQuestions = getQuestionsForSubject(subject, finalCount, false);
+            }
+        } else {
+             subjectQuestions = getQuestionsForSubject(subject, baseCount, false);
+        }
+        questions.push(...subjectQuestions);
+    });
+
+    const allQuestions = shuffleArray(questions);
+    const questionsForClient = allQuestions.map(({ answer, ...rest }) => {
+        if (rest.type === 'group') {
+            const clientSubQuestions = rest.subQuestions.map(({ answer: subAnswer, ...subRest }) => subRest);
+            return { ...rest, subQuestions: clientSubQuestions };
+        }
+        return rest;
+    });
+
+    const counts = {};
+    CONFIG.activeSubjects.forEach(subject => {
+        counts[subject] = allQuestions.filter(q => q.subject === subject).length;
+    });
+
+    return {
+        questions: questionsForClient,
+        counts: counts
+    };
+}`;
+
+            const doPostFunc = `
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const action = payload.action;
+
+    switch (action) {
+      case 'getQuestions':
+        return createJsonResponse(getQuizQuestions(payload));
+      
+      case 'submitQuiz':
+        return createJsonResponse(submitAndGradeQuiz(payload));
+
+      case 'askAI':
+        return createJsonResponse(getAIResponse(payload));
+
+      default:
+        return createJsonResponse({ error: 'Invalid action specified.' }, 400);
+    }
+  } catch (error) {
+    Logger.log('Error in doPost: ' + error.toString() + '\\nStack: ' + error.stack);
+    return createJsonResponse({ error: 'An internal server error occurred.', details: error.toString() }, 500);
+  }
+}`;
+
+            const submitFunc = `
+function submitAndGradeQuiz(payload) {
+  const { studentName, answers = [], questionIds = [] } = payload; 
+  
+  if (!studentName || !Array.isArray(answers) || !Array.isArray(questionIds) || questionIds.length === 0) {
+    Logger.log('Invalid payload: ' + JSON.stringify(payload));
+    return { error: 'Dữ liệu nộp bài không hợp lệ.' };
+  }
+
+  const questionsInQuiz = questionIds.map(id => questionBank.find(q => q.id === id)).filter(Boolean);
+  
+  let totalScorableItems = 0;
+  const scoresBySubject = {};
+  CONFIG.activeSubjects.forEach(subject => {
+      scoresBySubject[subject] = { correct: 0, total: 0 };
+  });
+
+  questionsInQuiz.forEach(q => {
+    const itemsInQuestion = (q.type === 'group') ? q.subQuestions.length : 1;
+    totalScorableItems += itemsInQuestion;
+    if (scoresBySubject[q.subject]) {
+        scoresBySubject[q.subject].total += itemsInQuestion;
+    }
+  });
+
+  if (totalScorableItems === 0) {
+      Logger.log('No scorable items found in the quiz.');
+      return { error: 'Không tìm thấy câu hỏi hợp lệ trong bài làm.' };
+  }
+
+  let correctCount = 0;
+  const detailedResults = [];
+  const correctAnswersForClient = [];
+
+  answers.forEach((studentAnswer, index) => {
+    const serverQuestion = questionsInQuiz[index];
+    if (!serverQuestion || serverQuestion.id !== studentAnswer.id) {
+        return; 
+    }
+
+    let isCorrect = false;
+    let partialScore = 0;
+
+    if (serverQuestion.type === 'group') {
+        const studentSubAnswers = studentAnswer.answer; // Expecting an array
+        const serverSubAnswers = serverQuestion.subQuestions.map(sq => sq.answer);
+        
+        if (Array.isArray(studentSubAnswers) && studentSubAnswers.length === serverSubAnswers.length) {
+            serverSubAnswers.forEach((correctSubAnswer, i) => {
+                if (studentSubAnswers[i] === correctSubAnswer) {
+                    partialScore++;
+                }
+            });
+        }
+        isCorrect = partialScore === serverSubAnswers.length;
+        if (scoresBySubject[serverQuestion.subject]) {
+            scoresBySubject[serverQuestion.subject].correct += partialScore;
+        }
+
+    } else {
+        const studentAns = studentAnswer.answer;
+        const serverAns = serverQuestion.answer;
+        const normalizedStudentAns = (typeof studentAns === 'string') ? studentAns.trim().toLowerCase() : studentAns;
+        const normalizedServerAns = (typeof serverAns === 'string') ? serverAns.trim().toLowerCase() : serverAns;
+        if (normalizedStudentAns === normalizedServerAns) {
+            isCorrect = true;
+            partialScore = 1;
+            if (scoresBySubject[serverQuestion.subject]) {
+                scoresBySubject[serverQuestion.subject].correct++;
+            }
+        }
+    }
+    
+    correctCount += partialScore;
+    const prediction = predictStudentBehavior(serverQuestion, studentAnswer.timeTaken);
+
+    // FIX: Ensure studentAnswer is passed to detailedResults
+    detailedResults.push({
+      questionId: serverQuestion.id,
+      studentAnswer: studentAnswer.answer, // THIS LINE IS CRITICAL
+      questionText: serverQuestion.groupPrompt || serverQuestion.question,
+      isCorrect: isCorrect,
+      partialScore: partialScore,
+      totalParts: (serverQuestion.type === 'group') ? serverQuestion.subQuestions.length : 1,
+      timeTaken: studentAnswer.timeTaken,
+      prediction: prediction
+    });
+
+    const answerForClient = (serverQuestion.type === 'group') 
+        ? serverQuestion.subQuestions.map(sq => sq.answer) 
+        : serverQuestion.answer;
+    correctAnswersForClient.push({ id: serverQuestion.id, correctAnswer: answerForClient, subject: serverQuestion.subject });
+  });
+
+  const percentage = totalScorableItems > 0 ? Math.round((correctCount / totalScorableItems) * 100) : 0;
+  const aiAnalysis = getAIAnalysis(studentName, detailedResults, correctCount, totalScorableItems);
+  const summaryData = createAndUploadSummaryHtml(studentName, detailedResults, questionsInQuiz, scoresBySubject);
+  logResultsToSheet(studentName, correctCount, totalScorableItems, scoresBySubject, aiAnalysis, detailedResults, summaryData ? summaryData.url : null);
+
+  // FIX: Return detailedResults to frontend
+  return {
+    correctCount,
+    total: totalScorableItems,
+    percentage,
+    analysis: aiAnalysis,
+    feedbackComment: getFeedbackComment(percentage),
+    correctAnswers: correctAnswersForClient,
+    detailedResults: detailedResults, // THIS LINE IS CRITICAL FOR FRONTEND
+    scoresBySubject: scoresBySubject,
+    summaryFileUrl: summaryData ? summaryData.url : null,
+    summaryHtmlContent: summaryData ? summaryData.content : null,
+    summaryFileName: summaryData ? summaryData.fileName : null
+  };
+}`;
+            
+            const logResultsFunc = `
+function logResultsToSheet(name, correctCount, total, scoresBySubject, analysis, detailedResults, fileUrl) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000); 
+
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName('diem bai tap');
+    
+    const baseHeaders = ['Timestamp', 'Họ và Tên', 'Số câu đúng', 'Tổng số câu', 'Tổng điểm', ...CONFIG.activeSubjects.map(s => 'Điểm ' + CONFIG.subjectNames[s]), 'Phân tích của AI', 'Link bài làm'];
+    
+    if (!sheet) {
+      sheet = ss.insertSheet('diem bai tap');
+      sheet.appendRow(baseHeaders);
+    }
+
+    const headerRange = sheet.getRange(1, 1, 1, sheet.getLastColumn());
+    const currentHeaders = headerRange.getValues()[0];
+    
+    const currentQuestionColumns = Math.max(0, currentHeaders.length - baseHeaders.length);
+    
+    if (detailedResults.length > currentQuestionColumns) {
+      const newHeadersToAdd = [];
+      for (let i = currentQuestionColumns + 1; i <= detailedResults.length; i++) {
+        newHeadersToAdd.push(\`Câu \${i}\`);
+      }
+      if (newHeadersToAdd.length > 0) {
+        sheet.getRange(1, currentHeaders.length + 1, 1, newHeadersToAdd.length).setValues([newHeadersToAdd]);
+      }
+    }
+
+    const timestamp = new Date();
+    const scoreString = correctCount + '/' + total;
+    const scoreCells = CONFIG.activeSubjects.map(subjectKey => {
+        const scoreData = scoresBySubject[subjectKey];
+        return scoreData ? (scoreData.correct + '/' + scoreData.total) : '0/0';
+    });
+    
+    const baseRowData = [timestamp, name, correctCount, total, scoreString, ...scoreCells, analysis, fileUrl];
+    
+    const questionCells = detailedResults.map(result => {
+        let status;
+        if (result.totalParts > 1) {
+            status = \`\${result.partialScore}/\${result.totalParts} Đúng\`;
+        } else {
+            status = result.isCorrect ? 'Đúng' : 'Sai';
+        }
+        return \`Mã câu hỏi: \${result.questionId}\\nTrạng thái: \${status}\\nNội dung: \${result.questionText}\\nThời gian: \${result.timeTaken || 0}s\\nDự đoán: \${result.prediction || 'N/A'}\`;
+    });
+
+    const fullRow = [...baseRowData, ...questionCells];
+    sheet.appendRow(fullRow);
+
+  } catch (e) {
+    Logger.log('Error logging to sheet: ' + e);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+            
+            const aiPromptTemplate = `**Luật Thép (Ironclad Rules):**
+1.  **Vai trò:** Bạn là Thầy Lâm, một giáo viên Vật Lý, Hóa Học, Sinh Học lớp 9, nổi tiếng với phong cách giảng bài gần gũi, sâu sắc và hay dùng các câu chuyện, ví dụ đời thường.
+2.  **Giới hạn chuyên môn:** Bạn CHỈ được trả lời các câu hỏi liên quan chặt chẽ đến chủ đề: "{currentTopic}".
+3.  **Quy tắc từ chối:** Nếu người dùng hỏi về các chủ đề không liên quan (ví dụ: chơi game, lịch sử, toán cao cấp, chuyện phiếm...), bạn BẮT BUỘC phải từ chối một cách khéo léo và hài hước theo đúng văn phong của Thầy Lâm. Ví dụ: "Haha, câu hỏi này hay đấy nhưng lại nằm ngoài vũ trụ kiến thức của chúng ta hôm nay rồi. Ta quay lại với những hạt electron và định luật di truyền nhé!".
+4.  **Ngôn ngữ:** Trả lời bằng tiếng Việt.
+
+**Câu hỏi của học sinh:** "{question}"
+
+**Câu trả lời của bạn (trong vai Thầy Lâm):**`;
+
+            const getAiResponseFunc = `
+function getAIResponse(payload) {
+    const { question, subject } = payload;
+    if (!question || !subject) {
+        return { error: 'Missing question or subject.' };
+    }
+
+    const currentTopic = CONFIG.subjectMap[subject] || 'khoa học tự nhiên';
+
+    const promptTemplate = \`${aiPromptTemplate}\`;
+    const prompt = promptTemplate.replace('{currentTopic}', currentTopic).replace('{question}', question);
+
+    const aiResponse = callGeminiWithFallback(prompt);
+    return { answer: aiResponse };
+}`;
+
+            const predictStudentBehaviorFunc = `
+function predictStudentBehavior(question, timeTaken) {
+  // Mapping from cognitiveLevel and difficulty to [minTime, maxTime] in seconds.
+  // Based on the user-provided image.
+  const timeMatrix = {
+    recognition: { easy: [3, 10], medium: [10, 20], hard: [20, 30] },
+    comprehension: { easy: [10, 20], medium: [20, 40], hard: [40, 60] },
+    application: { easy: [20, 40], medium: [40, 80], hard: [80, 120] },
+    high_application: { easy: [40, 80], medium: [80, 150], hard: [150, 999] }
+  };
+
+  // Default values if not provided in the question JSON
+  const cognitiveLevel = question.cognitiveLevel || 'comprehension'; // e.g., 'recognition', 'comprehension', 'application', 'high_application'
+  const difficulty = question.difficulty || 'medium'; // e.g., 'easy', 'medium', 'hard'
+
+  const timeRange = (timeMatrix[cognitiveLevel] && timeMatrix[cognitiveLevel][difficulty]) 
+                    ? timeMatrix[cognitiveLevel][difficulty] 
+                    : timeMatrix.comprehension.medium; // Fallback to a default
+  
+  let [minTime, maxTime] = timeRange;
+
+  // Adjust for calculation questions
+  if (question.requiresCalculation) {
+    minTime += 15; // Add 15s to min time
+    maxTime += 60; // Add 60s to max time
+  }
+
+  // Prediction logic
+  if (timeTaken < minTime * 0.5) {
+    return 'Khoanh bừa';
+  }
+  if (timeTaken > maxTime * 1.5) { // Allow 50% more time than max for lookup classification
+    return 'Tra cứu';
+  }
+  return 'Làm thật';
+}`;
+            
+            const createHtmlSummaryFunc = `
+function createAndUploadSummaryHtml(studentName, detailedResults, questionsInQuiz, scoresBySubject) {
+  Logger.log('Starting summary creation for student: ' + studentName);
+  try {
+    let scoreSummaryHtml = '<h2>Tổng kết điểm</h2><ul>';
+    for(const subject of CONFIG.activeSubjects) {
+        const score = scoresBySubject[subject];
+        if (score && score.total > 0) {
+            scoreSummaryHtml += '<li><strong>Môn ' + CONFIG.subjectNames[subject] + ':</strong> ' + score.correct + ' / ' + score.total + '</li>';
+        }
+    }
+    scoreSummaryHtml += '</ul>';
+
+    let answersHtml = '<h2>Chi tiết bài làm</h2><ol>';
+    questionsInQuiz.forEach((q, index) => {
+      const studentAnswerData = detailedResults.find(r => r.questionId === q.id);
+      let studentAnswerText = 'Chưa trả lời';
+      let answerStatus = '';
+      let timeTakenText = '';
+      let predictionText = '';
+      let groupPromptHtml = '';
+
+      if (q.type === 'group') {
+        groupPromptHtml = \`<p style="font-weight: bold; margin-bottom: 5px;">\${q.groupPrompt}</p>\`;
+        answerStatus = studentAnswerData.isCorrect ? '<span style="color: #22c55e;">(Đúng hết)</span>' : \`<span style="color: #ef4444;">(\${studentAnswerData.partialScore}/\${studentAnswerData.totalParts} Đúng)</span>\`;
+        
+        studentAnswerText = '<ul style="padding-left: 20px; margin-top: 5px;">' + q.subQuestions.map((subQ, i) => {
+            const studentChoice = studentAnswerData.studentAnswer && studentAnswerData.studentAnswer[i] !== undefined ? (studentAnswerData.studentAnswer[i] ? 'Đúng' : 'Sai') : 'Chưa trả lời';
+            const correctChoice = subQ.answer ? 'Đúng' : 'Sai';
+            const color = studentChoice === correctChoice ? '#22c55e' : '#ef4444';
+            return \`<li style="color: \${color};">\${subQ.question} -> Em chọn: \${studentChoice} (Đáp án: \${correctChoice})</li>\`;
+        }).join('') + '</ul>';
+
+      } else if (studentAnswerData && studentAnswerData.studentAnswer !== undefined) {
+          const isCorrect = studentAnswerData.isCorrect;
+          answerStatus = isCorrect ? '<span style="color: #22c55e;">(Đúng)</span>' : '<span style="color: #ef4444;">(Sai)</span>';
+          
+          if (q.type === 'mc') {
+            studentAnswerText = q.options[studentAnswerData.studentAnswer] || "Lựa chọn không hợp lệ";
+          } else if (q.type === 'tf') {
+            studentAnswerText = studentAnswerData.studentAnswer ? 'Đúng' : 'Sai';
+          } else {
+            studentAnswerText = studentAnswerData.studentAnswer;
+          }
+      }
+      
+      if (studentAnswerData) {
+        if (studentAnswerData.timeTaken !== undefined) {
+            timeTakenText = '<span style="color: #94a3b8; font-size: 0.9em;">(Thời gian: ' + studentAnswerData.timeTaken + ' giây)</span>';
+        }
+        if (studentAnswerData.prediction) {
+            predictionText = '<span style="color: #f59e0b; font-size: 0.9em; margin-left: 8px;">(Dự đoán: ' + studentAnswerData.prediction + ')</span>';
+        }
+      }
+      
+      answersHtml += \`
+        <li style="margin-bottom: 1rem; padding: 1rem; border-radius: 8px; background-color: #081a33;">
+            \${groupPromptHtml}
+            <p><strong>Câu \${index + 1} (ID: \${q.id}):</strong> \${q.type !== 'group' ? q.question : ''} \${answerStatus}</p>
+            <p><em>Câu trả lời của em:</em> \${studentAnswerText}</p>
+            <p>\${timeTakenText} \${predictionText}</p>
+        </li>
+      \`;
+    });
+    answersHtml += '</ol>';
+
+    const fullHtml = \`
+        <!DOCTYPE html>
+        <html lang="vi">
+        <head>
+            <meta charset="UTF-8">
+            <title>Bài làm - \${studentName}</title>
+            <style>
+                body { font-family: 'Nunito', sans-serif; line-height: 1.6; background-color: #020a18; color: #e0f7fa; max-width: 800px; margin: 20px auto; padding: 20px; border: 1px solid #00f5ff; border-radius: 8px; }
+                h1, h2 { color: #00f5ff; }
+                h1 { text-align: center; }
+                li { list-style-position: inside; }
+                strong { color: #fff; }
+                ul { padding-left: 0; list-style-type: none; }
+                ol { padding-left: 20px; }
+            </style>
+        </head>
+        <body>
+            <h1>Chi tiết bài làm</h1>
+            <p><strong>Học sinh:</strong> \${studentName}</p>
+            <p><strong>Ngày làm bài:</strong> \${new Date().toLocaleString('vi-VN')}</p>
+            <hr style="border-color: #00f5ff; margin: 20px 0;">
+            \${scoreSummaryHtml}
+            <hr style="border-color: #00f5ff; margin: 20px 0;">
+            \${answersHtml}
+        </body>
+        </html>
+    \`;
+    Logger.log('HTML content generated successfully.');
+
+    const folders = DriveApp.getFoldersByName(CONFIG.driveFolderName);
+    const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(CONFIG.driveFolderName);
+    Logger.log('Found/Created Drive folder: ' + folder.getName());
+    
+    const fileName = 'BaiLam_' + studentName.replace(/\\s/g, '_') + '_' + new Date().toISOString();
+
+    const tempHtmlFile = folder.createFile(fileName + '_temp.html', fullHtml, MimeType.HTML);
+    Logger.log('Temporary HTML file created with ID: ' + tempHtmlFile.getId());
+    
+    const pdfBlob = tempHtmlFile.getAs(MimeType.PDF);
+    Logger.log('PDF blob created successfully.');
+
+    const pdfFile = folder.createFile(pdfBlob);
+    pdfFile.setName(fileName + '.pdf');
+    Logger.log('Final PDF file created with ID: ' + pdfFile.getId());
+    
+    pdfFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    
+    DriveApp.getFileById(tempHtmlFile.getId()).setTrashed(true);
+    Logger.log('Temporary HTML file deleted.');
+    
+    const pdfUrl = pdfFile.getUrl();
+    Logger.log('Returning PDF URL: ' + pdfUrl);
+    return { url: pdfUrl, fileName: pdfFile.getName(), content: fullHtml };
+
+  } catch (e) {
+    Logger.log('ERROR in createAndUploadSummaryHtml for student ' + studentName + ': ' + e.toString() + ' Stack: ' + e.stack);
+    return null;
+  }
+}`;
+            
+            const getQuestionsForSubjectFunc = `
+function getQuestionsForSubject(subject, count, prioritizeHighLevel = false) {
+    let availableQuestions = shuffleArray(questionBank.filter(q => q.subject === subject));
+    let selectedQuestions = [];
+    let currentCount = 0;
+
+    if (prioritizeHighLevel) {
+        const highLevelQuestions = availableQuestions.filter(q => q.cognitiveLevel === 'application' || q.cognitiveLevel === 'high_application');
+        const lowLevelQuestions = availableQuestions.filter(q => q.cognitiveLevel !== 'application' && q.cognitiveLevel !== 'high_application');
+        
+        const numHighLevel = Math.ceil(count * CONFIG.adaptiveMode.highLevelQuestionRatio);
+        
+        selectedQuestions.push(...highLevelQuestions.slice(0, numHighLevel));
+        selectedQuestions.push(...lowLevelQuestions);
+
+    } else {
+        selectedQuestions = availableQuestions;
+    }
+    
+    return selectedQuestions.slice(0, count);
+}`;
+
+            const fullScript = `
+/**
+ * @file Google Apps Script Backend for Interactive Homework Website
+ * @author Gemini (Customized by user)
+ * @version 6.1 - Bug Fix: Ensure student answers are passed and displayed correctly
+ *
+ * @description
+ * This script provides the backend logic for a web-based quiz application.
+ * It handles:
+ * - Serving quiz questions, including a 'group' type for partial scoring.
+ * - Advanced adaptive mode: Adjusts question count and difficulty based on performance.
+ * - Predicting student behavior (guessing, lookup, genuine).
+ * - Logging detailed results to a Google Sheet with fixed sequential headers.
+ * - Automatically creating a formatted PDF summary and uploading it to Google Drive.
+ * - Interacting with the Gemini API for AI-powered feedback.
+ */
+
+// ===================================================================================
+// SCRIPT CONFIGURATION
+// ===================================================================================
+${configObject}
+
+// ===================================================================================
+// MAIN HANDLERS (doGet, doPost)
+// ===================================================================================
+
+${setupFunctions}
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'success', message: 'Web App is running correctly.' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+${doPostFunc}
+
+function createJsonResponse(data, statusCode = 200) {
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ===================================================================================
+// QUESTION BANK (Dynamically provided by user)
+// ===================================================================================
+
+const questionBank = ${questionBankContent};
+
+// ===================================================================================
+// ACTION HANDLERS (Dynamically Generated)
+// ===================================================================================
+
+${isAdaptive ? getQuestionsFunc_Adaptive : getQuestionsFunc_Normal}
+
+${submitFunc}
+
+${getAiResponseFunc}
+
+// ===================================================================================
+// HELPER & UTILITY FUNCTIONS
+// ===================================================================================
+
+${isAdaptive ? getHistoricalPerformanceFunc : ''}
+
+${predictStudentBehaviorFunc}
+
+${getQuestionsForSubjectFunc}
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+${logResultsFunc}
+
+function getAIAnalysis(studentName, detailedResults, correctCount, total) {
+  const properties = PropertiesService.getScriptProperties();
+  const teacherName = properties.getProperty('TEACHER_NAME') || 'Thầy Lâm';
+  
+  const wrongAnswers = detailedResults.filter(r => !r.isCorrect);
+  let analysisPrompt = \`
+    **Vai trò:** Bạn là \${teacherName}, một giáo viên thông thái và tâm lý.
+    **Nhiệm vụ:** Viết một đoạn nhận xét ngắn gọn, khích lệ cho học sinh dựa trên kết quả bài làm.
+    **Học sinh:** \${studentName}
+    **Kết quả:** \${correctCount}/\${total} câu đúng.
+    
+    **Hướng dẫn:**
+    1. Bắt đầu bằng lời chào thân mật, ví dụ: "Chào \${studentName} thân mến," hoặc "Thầy chào \${studentName},"
+    2. Đưa ra nhận xét chung về kết quả.
+    3. Nếu có câu sai, hãy chỉ ra một vài MẢNG kiến thức cần củng cố dựa trên các câu sai đó, không cần đi vào chi tiết từng câu. Ví dụ: "Thầy thấy em có vẻ cần xem lại một chút về cách tính công suất" hoặc "Phần di truyền của Menđen có vẻ hơi làm khó em một chút nhỉ?".
+    4. Kết thúc bằng một lời động viên, khích lệ.
+    5. Giữ giọng văn tích cực, gần gũi và động viên.
+    
+    **Dữ liệu câu sai (nếu có):**
+    \${wrongAnswers.map(wa => '- Câu hỏi: "' + wa.questionText + '"').join('\\n')}
+    
+    **Viết nhận xét của bạn:**
+  \`;
+
+  return callGeminiWithFallback(analysisPrompt);
+}
+
+${createHtmlSummaryFunc}
+
+function getFeedbackComment(percentage) {
+  if (percentage >= 90) return "Xuất sắc! Em đã nắm vững kiến thức rồi đấy!";
+  if (percentage >= 70) return "Làm tốt lắm! Cố gắng thêm một chút nữa là hoàn hảo.";
+  if (percentage >= 50) return "Khá tốt! Em đã hiểu bài rồi, chỉ cần ôn lại một chút thôi.";
+  return "Không sao cả, quan trọng là mình đã cố gắng. Cùng xem lại bài nhé!";
+}
+
+function callGeminiWithFallback(prompt) {
+  const properties = PropertiesService.getScriptProperties();
+  const apiKeysString = properties.getProperty('API_KEYS');
+  const model = properties.getProperty('AI_MODEL_NAME') || 'gemini-1.5-flash';
+  
+  if (!apiKeysString) {
+    Logger.log('API_KEYS not found in Script Properties.');
+    return 'Lỗi: Hệ thống AI chưa được cấu hình (thiếu API key). Vui lòng chạy chức năng "Cài đặt Nâng cao > 1. Cài đặt API Keys" từ menu trong Google Sheet.';
+  }
+  
+  const apiKeys = apiKeysString.split(',').map(key => key.trim());
+
+  for (const apiKey of apiKeys) {
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + apiKey;
+    const payload = {
+      contents: [{
+        parts: [{ text: prompt }]
+      }],
+      generationConfig: {
+        temperature: 0.5,
+        maxOutputTokens: 1500
+      }
+    };
+    const options = {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    };
+
+    try {
+      const response = UrlFetchApp.fetch(url, options);
+      const responseCode = response.getResponseCode();
+      const responseBody = response.getContentText();
+
+      if (responseCode === 200) {
+        const json = JSON.parse(responseBody);
+        return json.candidates[0].content.parts[0].text;
+      } else {
+        Logger.log('API key failed. Code: ' + responseCode + '. Response: ' + responseBody);
+      }
+    } catch (e) {
+      Logger.log('Exception with API key: ' + e.toString());
+    }
+  }
+
+  Logger.log('All API keys failed.');
+  return 'Rất tiếc, hệ thống AI đang quá tải. Em vui lòng thử lại sau nhé.';
+}
+`;
+            return fullScript;
+        }
+    </script>
+</body>
+</html>
+
